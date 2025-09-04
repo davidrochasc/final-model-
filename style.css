@@ -1,0 +1,26 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#0b0b0b;color:#fff;font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial}
+small{opacity:.75}
+h3{margin:10px 0 6px 0}
+
+.app{display:grid;grid-template-columns:420px 1fr;gap:16px;min-height:100vh;padding:16px}
+.panel{background:#111;border:1px solid #222;border-radius:14px;padding:16px}
+.controls h1{font-size:20px;margin-bottom:12px}
+.row{display:grid;gap:6px;margin-bottom:12px}
+.row.two{grid-template-columns:1fr 1fr;gap:12px}
+label{font-size:13px;color:#cfcfcf}
+input[type=text],input[type=number],select{background:#0f0f0f;color:#fff;border:1px solid #2a2a2a;border-radius:10px;padding:10px 12px;font-size:14px;outline:none}
+input[type=text]:focus,input[type=number]:focus,select:focus{border-color:#444}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+button{background:#fff;color:#000;border:none;border-radius:999px;padding:10px 16px;font-weight:700;cursor:pointer}
+button.ghost{background:transparent;color:#fff;border:1px solid #2a2a2a}
+
+.stage{display:grid;place-items:center;background:#000;overflow:hidden;border-radius:24px;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+canvas{width:100%;height:100%;display:block}
+
+.downloads{margin-top:8px}
+.sep{border:none;border-top:1px solid #222;margin:14px 0}
+.note{margin-top:8px;color:#ffd27d;font-size:13px}
+a.hidden,.note.hidden{display:none}
+
+@media (max-width:1080px){.app{grid-template-columns:1fr;grid-template-rows:auto 1fr}}

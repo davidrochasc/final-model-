@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>City Intro + Mask Slideshow — HQ</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="panel controls">
+      <h1>Gerador de Vídeo (HQ)</h1>
+      <form id="controlsForm">
+        <div class="row two">
+          <div>
+            <label for="aspect">Formato</label>
+            <select id="aspect">
+              <option value="9:16" selected>9:16 (Reels/TikTok)</option>
+              <option value="16:9">16:9 (YouTube)</option>
+              <option value="1:1">1:1 (Quadrado)</option>
+            </select>
+          </div>
+          <div>
+            <label for="cityInput">Cidade</label>
+            <input id="cityInput" type="text" placeholder="Milão" value="Milão" required />
+          </div>
+        </div>
+
+        <div class="row two">
+          <div>
+            <label for="speedInput">Velocidade (ms/foto)</label>
+            <input id="speedInput" type="number" min="10" step="10" value="100" />
+          </div>
+          <div>
+            <label for="fpsInput">FPS</label>
+            <input id="fpsInput" type="number" min="24" max="60" step="1" value="30" />
+          </div>
+        </div>
+
+        <div class="row two">
+          <div>
+            <label for="maskSlide">Tempo com slideshow DENTRO da palavra (s)</label>
+            <input id="maskSlide" type="number" min="0.3" step="0.1" value="1.4" />
+          </div>
+          <div>
+            <label for="transitionSec">Fade do preto → fullscreen (s)</label>
+            <input id="transitionSec" type="number" min="0.3" step="0.1" value="0.8" />
+          </div>
+        </div>
+
+        <div class="row two">
+          <div>
+            <label for="totalSec">Duração total (s)</label>
+            <input id="totalSec" type="number" min="5" step="0.5" value="10" />
+          </div>
+          <div>
+            <label for="finalFade">Fade final (s)</label>
+            <input id="finalFade" type="number" min="0.3" step="0.1" value="1.2" />
+          </div>
+        </div>
+
+        <div class="row file-row">
+          <label for="fileInput">Seleciona fotos (múltiplas)</label>
+          <input id="fileInput" type="file" accept="image/*" multiple />
+        </div>
+
+        <div class="row">
+          <label><input type="checkbox" id="recordToggle" checked /> Gravar .webm (máxima qualidade)</label>
+          <label><input type="checkbox" id="autoDL" checked /> Descarregar automaticamente</label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" id="btnStart">Gerar</button>
+          <button type="button" id="btnStop" class="ghost">Parar</button>
+        </div>
+      </form>
+
+      <div class="downloads">
+        <a id="downloadLink" class="hidden" download="video.webm">⬇️ Descarregar .webm</a>
+        <div id="recNote" class="note hidden">O teu navegador não suporta gravação direta (.webm).</div>
+      </div>
+
+      <hr class="sep" />
+
+      <div class="export">
+        <h3>Exportação alternativa</h3>
+        <div class="row two">
+          <div>
+            <label for="imgType">Formato dos frames</label>
+            <select id="imgType">
+              <option value="image/png">PNG (qualidade máxima)</option>
+              <option value="image/jpeg">JPG (mais leve)</option>
+            </select>
+          </div>
+          <div>
+            <label for="mp4Preset">MP4 (CRF)</label>
+            <select id="mp4Preset">
+              <option value="18" selected>CRF 18 (Alta)</option>
+              <option value="20">CRF 20</option>
+              <option value="23">CRF 23 (Equilíbrio)</option>
+            </select>
+          </div>
+        </div>
+        <button id="btnExportFrames">Exportar frames (ZIP)</button>
+        <a id="framesZipLink" class="hidden" download="frames.zip">⬇️ Frames (ZIP)</a>
+
+        <button id="btnExportMp4" style="margin-top:8px">Exportar MP4 (FFmpeg WASM)</button>
+        <a id="mp4Link" class="hidden" download="video.mp4">⬇️ Descarregar MP4</a>
+        <div class="note">Para iPhone, usa “Exportar MP4”. Pode demorar por ser MP4 em browser.</div>
+      </div>
+    </section>
+
+    <section class="panel stage">
+      <canvas id="stage" width="1080" height="1920"></canvas>
+    </section>
+  </main>
+
+  <footer class="credits">
+    Quadrado centrado com cantos arredondados; áreas fora do quadrado a preto. Formatos: 9:16, 16:9 e 1:1.
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
